@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="WAI Labs">
+  <defs>
+    <linearGradient id="wai-grad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d8bff"/>
+      <stop offset="1" stop-color="#b06dff"/>
+    </linearGradient>
+  </defs>
+  <!-- World -->
+  <circle cx="60" cy="60" r="44" fill="none" stroke="url(#wai-grad)" stroke-width="4"/>
+  <!-- Autonomy: orbit -->
+  <ellipse cx="60" cy="60" rx="44" ry="16" fill="none" stroke="url(#wai-grad)" stroke-width="3"
+           transform="rotate(-25 60 60)" opacity="0.85"/>
+  <!-- Intelligence: core -->
+  <circle cx="60" cy="60" r="7.5" fill="url(#wai-grad)"/>
+  <!-- Autonomous agent node on the orbit -->
+  <circle cx="99.9" cy="41.4" r="5" fill="#b06dff"/>
+</svg>
