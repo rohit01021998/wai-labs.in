@@ -3,125 +3,198 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WAI Labs — Coming Soon</title>
-  <meta name="description" content="WAI Labs is coming soon." />
+  <title>WAI Labs — World Autonomy &amp; Intelligence Labs</title>
+  <meta name="description" content="WAI Labs — World Autonomy & Intelligence Labs. Building autonomous, intelligent systems. Coming soon." />
+  <meta property="og:title" content="WAI Labs" />
+  <meta property="og:description" content="World Autonomy & Intelligence Labs — coming soon." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0a0a0f;
-      --bg2: #12121c;
-      --fg: #f2f3f7;
-      --muted: #9aa0b4;
-      --accent: #6d8bff;
-      --accent2: #b06dff;
-      --border: rgba(255,255,255,0.08);
+      --bg: #09090B;
+      --panel: #0E0E12;
+      --fg: #ECECEF;
+      --muted: #8A8A94;
+      --faint: #5A5A63;
+      --accent: #6366F1;
+      --accent-soft: #A5B4FC;
+      --hair: rgba(255,255,255,0.08);
+      --hair-strong: rgba(255,255,255,0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(1200px 800px at 70% -10%, rgba(109,139,255,0.18), transparent 60%),
-                  radial-gradient(900px 700px at 10% 110%, rgba(176,109,255,0.14), transparent 55%),
-                  var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--fg);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       min-height: 100%;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Ambient glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(900px 600px at 50% -5%, rgba(99,102,241,0.16), transparent 60%),
+        radial-gradient(700px 500px at 85% 110%, rgba(99,102,241,0.08), transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* Fine grain texture */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 0 24px;
+    }
+    /* Top bar */
+    header {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
-      -webkit-font-smoothing: antialiased;
+      justify-content: space-between;
+      padding: 26px 0 0;
     }
-    .card {
-      width: 100%;
-      max-width: 620px;
-      text-align: center;
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand .mark { width: 30px; height: 30px; display: block; }
+    .brand .name {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.02em;
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .brand .name .labs { color: var(--muted); font-weight: 400; margin-left: 2px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase;
       color: var(--muted);
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      padding: 7px 14px;
-      border-radius: 999px;
-      margin-bottom: 32px;
     }
-    .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 0 rgba(109,139,255,0.6);
-      animation: pulse 2s infinite;
+    .status .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(99,102,241,0.55);
+      animation: pulse 2.4s infinite;
     }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(109,139,255,0.5); }
-      70% { box-shadow: 0 0 0 10px rgba(109,139,255,0); }
-      100% { box-shadow: 0 0 0 0 rgba(109,139,255,0); }
+      0% { box-shadow: 0 0 0 0 rgba(99,102,241,0.5); }
+      70% { box-shadow: 0 0 0 7px rgba(99,102,241,0); }
+      100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+    }
+    /* Hero */
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .hero-mark { width: 76px; height: 76px; margin-bottom: 34px; }
+    .hero-mark .orbit { transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-mark .orbit { animation: none; }
+      .status .dot { animation: none; }
     }
     h1 {
-      font-size: clamp(44px, 12vw, 88px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 500;
+      font-size: clamp(42px, 10vw, 78px);
+      letter-spacing: -0.02em;
       line-height: 1;
-      background: linear-gradient(120deg, var(--fg), var(--accent) 60%, var(--accent2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--fg);
     }
-    .tagline {
-      margin-top: 20px;
-      font-size: clamp(16px, 4.2vw, 20px);
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .divider {
-      width: 56px; height: 3px; border-radius: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      margin: 36px auto 0;
-    }
-    .foot {
-      margin-top: 36px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .foot a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--border); }
-    .foot a:hover { border-color: var(--accent); }
-    .logo { width: 104px; height: 104px; margin: 0 auto 30px; display: block; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .logo .orbit { transform-box: fill-box; transform-origin: center; animation: spin 18s linear infinite; }
-    @media (prefers-reduced-motion: reduce) { .logo .orbit { animation: none; } }
+    h1 .labs { color: var(--muted); font-weight: 300; }
     .fullname {
-      margin-top: 16px;
-      font-size: clamp(12px, 3.2vw, 14px);
-      letter-spacing: 0.18em;
+      margin-top: 22px;
+      font-size: clamp(11px, 2.7vw, 13px);
+      letter-spacing: 0.3em;
       text-transform: uppercase;
+      color: var(--accent-soft);
+      font-weight: 500;
+    }
+    .rule {
+      width: 1px; height: 46px;
+      margin: 32px 0 30px;
+      background: linear-gradient(var(--hair-strong), transparent);
+    }
+    .lead {
+      max-width: 440px;
+      font-size: clamp(15px, 3.6vw, 17px);
+      line-height: 1.6;
       color: var(--muted);
+      font-weight: 400;
+    }
+    /* Footer */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 22px 0 26px;
+      border-top: 1px solid var(--hair);
+      font-size: 13px;
+      color: var(--faint);
+    }
+    footer a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
+    footer a:hover { color: var(--fg); }
+    @media (max-width: 520px) {
+      footer { justify-content: center; text-align: center; }
+      .status span.lbl { display: none; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="WAI Labs logo">
-      <defs>
-        <linearGradient id="wai-grad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#6d8bff"/>
-          <stop offset="1" stop-color="#b06dff"/>
-        </linearGradient>
-      </defs>
-      <circle cx="60" cy="60" r="44" fill="none" stroke="url(#wai-grad)" stroke-width="4"/>
-      <ellipse class="orbit" cx="60" cy="60" rx="44" ry="16" fill="none" stroke="url(#wai-grad)" stroke-width="3"
-               transform="rotate(-25 60 60)" opacity="0.85"/>
-      <circle cx="60" cy="60" r="7.5" fill="url(#wai-grad)"/>
-      <circle cx="99.9" cy="41.4" r="5" fill="#b06dff"/>
-    </svg>
-    <span class="badge"><span class="dot"></span> Under construction</span>
-    <h1>WAI&nbsp;Labs</h1>
-    <p class="fullname">World Autonomy &amp; Intelligence Labs</p>
-    <p class="tagline">Something new is in the works. We're building it now — check back soon.</p>
-    <div class="divider"></div>
-    <p class="foot">Get in touch: <a href="mailto:hello@wai-labs.in">hello@wai-labs.in</a></p>
-  </main>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="27" fill="none" stroke="#6366F1" stroke-width="1.5"/>
+          <ellipse cx="32" cy="32" rx="27" ry="9.5" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.25" transform="rotate(-22 32 32)"/>
+          <circle cx="32" cy="32" r="3.6" fill="#6366F1"/>
+          <circle cx="57.03" cy="21.89" r="2.4" fill="#ffffff"/>
+        </svg>
+        <span class="name">WAI<span class="labs">Labs</span></span>
+      </div>
+      <span class="status"><span class="dot"></span><span class="lbl">Coming soon</span></span>
+    </header>
+
+    <main>
+      <svg class="hero-mark" viewBox="0 0 64 64" role="img" aria-label="WAI Labs logo">
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#6366F1" stroke-width="1.5"/>
+        <ellipse class="orbit" cx="32" cy="32" rx="27" ry="9.5" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.25" transform="rotate(-22 32 32)"/>
+        <circle cx="32" cy="32" r="3.6" fill="#6366F1"/>
+        <circle cx="57.03" cy="21.89" r="2.4" fill="#ffffff"/>
+      </svg>
+      <h1>WAI <span class="labs">Labs</span></h1>
+      <p class="fullname">World Autonomy &amp; Intelligence Labs</p>
+      <div class="rule"></div>
+      <p class="lead">We're building autonomous, intelligent systems. The site is on its way — check back soon.</p>
+    </main>
+
+    <footer>
+      <span>© 2026 WAI Labs</span>
+      <a href="mailto:hello@wai-labs.in">hello@wai-labs.in</a>
+    </footer>
+  </div>
 </body>
 </html>
