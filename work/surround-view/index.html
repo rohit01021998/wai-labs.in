@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenRealityView: Real-Time Diffusion Novel-View Synthesis for Surround View | WAI Labs</title>
+  <meta name="description" content="A small diffusion model shows the car and its surroundings from any angle in real time, using only the car&#x27;s own cameras.">
+  <link rel="canonical" href="https://wai-labs.in/work/surround-view/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WAI Labs">
+  <meta property="og:title" content="OpenRealityView: Real-Time Diffusion Novel-View Synthesis for Surround View | WAI Labs">
+  <meta property="og:description" content="A small diffusion model shows the car and its surroundings from any angle in real time, using only the car&#x27;s own cameras.">
+  <meta property="og:url" content="https://wai-labs.in/work/surround-view/">
+  <meta property="og:image" content="https://wai-labs.in/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/cmunrm.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="keywords" content="3D Gaussian splatting (3DGS), ADAS, AI agents, AWQ / GPTQ quantisation, Agentic RAG, Bench2Drive, CARLA, COLMAP / GLOMAP, CUDA, Diffusion models, Difix3D+, End-to-end driving policies, FLUX, Gen AI, Generative AI, Hugging Face, Hunyuan3D, Jetson AGX Orin, Jetson Thor, Knowledge distillation, LLMs &amp; SLMs, LoRA fine-tuning, Mixture-of-experts, NVIDIA Cosmos, NVIDIA DGX Spark, NVIDIA Isaac Sim, NVIDIA Jetson Orin Nano, NVIDIA NuRec, NVIDIA Omniverse, OpenUSD, Physical AI, PyTorch, ROS 2, SAM 2, TensorRT, Unreal Engine, V-JEPA world models, VLA models, Vision-language models, autonomous driving, autonomous systems, digital twins, distillation, edge AI, fine-tuning, reality-to-digital reconstruction, robotics, sim-to-real, synthetic data, vLLM, world models">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "WAI Labs", "alternateName": "World, Autonomy & Intelligence Labs", "url": "https://wai-labs.in/", "email": "hello@wai-labs.in", "logo": "https://wai-labs.in/assets/img/mark.svg", "description": "Applied AI R&D lab for Physical AI and Generative AI: world models, autonomous systems, Gaussian-splat digital twins, NVIDIA Omniverse and Isaac Sim simulation, fine-tuning, AI agents and edge AI on NVIDIA Jetson.", "knowsAbout": ["3D Gaussian splatting (3DGS)", "ADAS", "AI agents", "AWQ / GPTQ quantisation", "Agentic RAG", "Bench2Drive", "CARLA", "COLMAP / GLOMAP", "CUDA", "Diffusion models", "Difix3D+", "End-to-end driving policies", "FLUX", "Gen AI", "Generative AI", "Hugging Face", "Hunyuan3D", "Jetson AGX Orin", "Jetson Thor", "Knowledge distillation", "LLMs & SLMs", "LoRA fine-tuning", "Mixture-of-experts", "NVIDIA Cosmos", "NVIDIA DGX Spark", "NVIDIA Isaac Sim", "NVIDIA Jetson Orin Nano", "NVIDIA NuRec", "NVIDIA Omniverse", "OpenUSD", "Physical AI", "PyTorch", "ROS 2", "SAM 2", "TensorRT", "Unreal Engine", "V-JEPA world models", "VLA models", "Vision-language models", "autonomous driving", "autonomous systems", "digital twins", "distillation", "edge AI", "fine-tuning", "reality-to-digital reconstruction", "robotics", "sim-to-real", "synthetic data", "vLLM", "world models"]}</script>
+</head>
+<body data-page="work">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="WAI Labs home">
+      <img src="/assets/img/mark.svg" alt="" width="30" height="30">
+      <span>WAI Labs</span><small class="brand-full">World, Autonomy &amp; Intelligence Labs</small>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <nav id="nav-links" class="nav-links" aria-label="Primary">
+      <a data-nav="services" href="/services/">Capabilities</a>
+      <a data-nav="work" aria-current="page" href="/work/">Work</a>
+      <a data-nav="about" href="/about/">About</a>
+      <a class="btn btn-sm" data-nav="contact" href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="runhead"><span>WAI Labs &middot; Project report [3]</span><span data-issue>Vol. 1 &middot; December 2026</span></div>
+<div class="single"><article class="proj">
+  <header class="proj-head">
+    <p class="kicker">[3] Diffusion models · Novel-view synthesis · ADAS</p>
+    <h1 class="proj-title">OpenRealityView: Real-Time Diffusion Novel-View Synthesis for Surround View</h1>
+    <div class="abstract"><p><b><i>Abstract</i>&mdash;</b>A small diffusion model shows the car and its surroundings from any angle in real time, using only the car's own cameras.</p>
+      <p class="terms"><b><i>Index Terms</i>&mdash;</b>Generative AI, diffusion models, novel-view synthesis, surround view, synthetic data, CARLA.</p></div>
+  </header>
+  <figure class="fig"><div class="bd"><div class="bd-row"><div class="bd-flow"><div class="bd-node bd-io"><b>8-camera rig</b><span>surround cameras</span></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-op"><b>Geometric proxy</b><span>view re-projection</span></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-model"><b>Tiny diffusion model</b><span>lightweight · few-step</span></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-io"><b>Orbit view</b><span>real time</span></div></div></div><div class="bd-loop"><span aria-hidden="true">&#8635;</span> Trained entirely on synthetic multi-camera data from our CARLA data engine</div></div><figcaption><b>Fig. 1.</b> System overview.</figcaption></figure>
+  <div class="proj-grid">
+    <div class="proj-text">
+      <p class="small-h">Work packages</p>
+      <ul class="packages"><li><b>Diffusion novel-view synthesis</b><span>Third-person view from any angle, live.</span></li><li><b>Synthetic data engine</b><span>Multi-camera CARLA capture with exact poses and occlusion checks.</span></li><li><b>Camera-rig placement study</b><span>Reduced the blind area around the vehicle.</span></li><li><b>Live orbit demo</b><span>Drive in traffic and orbit the camera in real time.</span></li><li><b>BEV perception & stereo depth evaluation</b><span>Perception benchmarks on the same synthetic data.</span></li></ul>
+      <p class="small-h">Applications</p>
+      <ul class="chips"><li>Parking & driver-assist displays</li><li>Teleoperation views</li><li>Multi-camera robots</li></ul>
+      <p class="related"><i>Related capabilities:</i> <a href="/services/#generative">Generative AI &amp; Diffusion Models</a>, <a href="/services/#autonomy">Physical AI: World Models &amp; End-to-End Autonomy</a>, <a href="/services/#simulation">Reality-to-Digital Reconstruction</a></p>
+      <aside class="client-cta"><p class="client-cta-h">Working on something similar?</p>
+        <p>We can build this capability for your data and hardware, starting with a short feasibility sprint.</p>
+        <div class="cta-row"><a class="btn" href="/contact/">Start a project</a></div></aside>
+    </div>
+    <div class="proj-figs"><figure class="fig"><div class="panels panels-1"><div class="panel"><div class="panel-img"><video class="autoplay" muted loop playsinline preload="none" poster="/assets/media/loop-orv.jpg" aria-label="Live third-person view of the car generated by our diffusion model while driving in traffic"><source src="/assets/media/loop-orv.mp4" type="video/mp4"></video></div><p class="panel-label">Live diffusion view while driving</p></div></div><figcaption><b>Fig. 2.</b> Live demo: the view around the car generated in real time from its eight cameras.</figcaption></figure><figure class="fig"><div class="views-input"><img src="/assets/media/input-cameras.jpg" alt="The eight camera images from around the car" loading="lazy"><p class="panel-label">Input: the car&rsquo;s eight cameras</p></div><div class="views-arrow" aria-hidden="true">&darr; generated views</div><div class="panels"><div class="panel"><div class="panel-img"><img src="/assets/media/orbit-side.jpg" alt="Generated side view of the car in traffic" loading="lazy"></div><p class="panel-label"><span class="panel-tag">(a)</span> Side</p></div><div class="panel"><div class="panel-img"><img src="/assets/media/orbit-high.jpg" alt="Generated high rear view of the car at a junction" loading="lazy"></div><p class="panel-label"><span class="panel-tag">(b)</span> High, from behind</p></div><div class="panel"><div class="panel-img"><img src="/assets/media/orbit-top.jpg" alt="Generated top-down view of the car on a crosswalk" loading="lazy"></div><p class="panel-label"><span class="panel-tag">(c)</span> Top-down</p></div><div class="panel"><div class="panel-img"><img src="/assets/media/orbit-front.jpg" alt="Generated front three-quarter view of the car" loading="lazy"></div><p class="panel-label"><span class="panel-tag">(d)</span> Front, three-quarter</p></div></div><figcaption><b>Fig. 3.</b> Live demo while driving in traffic: from the same eight camera images, our model generates the view from any angle the user chooses. Each panel is a different viewpoint; the blue band is the planned route.</figcaption></figure><figure class="fig"><div class="panels"><div class="panel"><div class="panel-img"><img src="/assets/media/view-generated.jpg" alt="Third-person view of the car generated by our diffusion model" loading="lazy"></div><p class="panel-label"><span class="panel-tag">(a)</span> Generated by our model</p></div><div class="panel"><div class="panel-img"><img src="/assets/media/view-real.jpg" alt="The real camera view from the same position" loading="lazy"></div><p class="panel-label"><span class="panel-tag">(b)</span> Real view, same position</p></div></div><figcaption><b>Fig. 4.</b> Side by side: the view our model generates from the car's cameras, and the real view from the same position.</figcaption></figure></div>
+  </div>
+</article>
+<details class="citebox"><summary>Cite this report</summary><pre>@techreport{wailabs2026surroundview,
+  title       = {OpenRealityView: Real-Time Diffusion Novel-View Synthesis for Surround View},
+  author      = {{WAI Labs}},
+  institution = {WAI Labs},
+  year        = {2026},
+  url         = {https://wai-labs.in/work/surround-view/}
+}</pre></details>
+<a class="next" href="/work/domain-slm/"><span class="next-l">Next report [4]</span><span class="next-t">DSLM-GR: Domain-Adapted Small Language Model for Generative Retrieval and Agentic Q&amp;A &rarr;</span></a>
+<p class="back"><a href="/work/">&larr; All work</a></p></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="WAI Labs home"><img src="/assets/img/mark.svg" alt="" width="28" height="28"><span>WAI Labs</span></a>
+      <p>World, Autonomy &amp; Intelligence Labs.<br>Applied AI research for machines that see, simulate and act.</p>
+      <p class="mono-s">Correspondence: <a href="mailto:hello@wai-labs.in">hello@wai-labs.in</a></p>
+    </div>
+    <nav class="footer-col" aria-label="Research"><p class="footer-h">Work</p><a href="/work/#self-driving">[1] Drive Studio</a><a href="/work/#digital-twins">[2] Real-to-Sim</a><a href="/work/#surround-view">[3] OpenRealityView</a><a href="/work/#domain-slm">[4] DSLM-GR</a><a href="/work/#field-assistant">[5] Benchside</a></nav>
+    <nav class="footer-col" aria-label="Services"><p class="footer-h">Capabilities</p><a href="/services/#autonomy">Physical AI: World Models &amp; End-to-End Autonomy</a><a href="/services/#simulation">Reality-to-Digital Reconstruction</a><a href="/services/#generative">Generative AI &amp; Diffusion Models</a><a href="/services/#fine-tuning">Model Fine-Tuning &amp; Distillation</a><a href="/services/#agents">Gen AI Agents &amp; Engineering Tools</a><a href="/services/#vision">Camera &amp; Lidar Perception</a><a href="/services/#edge">Edge AI Deployment</a></nav>
+    <nav class="footer-col" aria-label="Lab"><p class="footer-h">Lab</p><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  </div>
+  <div class="wrap footer-bottom"><span>&copy; 2026 WAI Labs</span><span>wai-labs.in</span></div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

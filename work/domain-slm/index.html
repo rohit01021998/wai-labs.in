@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSLM-GR: Domain-Adapted Small Language Model for Generative Retrieval and Agentic Q&amp;A | WAI Labs</title>
+  <meta name="description" content="A compact language model fine-tuned on an organisation&#x27;s technical documents. It finds the right passage and answers from it, privately, on-premise.">
+  <link rel="canonical" href="https://wai-labs.in/work/domain-slm/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WAI Labs">
+  <meta property="og:title" content="DSLM-GR: Domain-Adapted Small Language Model for Generative Retrieval and Agentic Q&amp;A | WAI Labs">
+  <meta property="og:description" content="A compact language model fine-tuned on an organisation&#x27;s technical documents. It finds the right passage and answers from it, privately, on-premise.">
+  <meta property="og:url" content="https://wai-labs.in/work/domain-slm/">
+  <meta property="og:image" content="https://wai-labs.in/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/cmunrm.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="keywords" content="3D Gaussian splatting (3DGS), ADAS, AI agents, AWQ / GPTQ quantisation, Agentic RAG, Bench2Drive, CARLA, COLMAP / GLOMAP, CUDA, Diffusion models, Difix3D+, End-to-end driving policies, FLUX, Gen AI, Generative AI, Hugging Face, Hunyuan3D, Jetson AGX Orin, Jetson Thor, Knowledge distillation, LLMs &amp; SLMs, LoRA fine-tuning, Mixture-of-experts, NVIDIA Cosmos, NVIDIA DGX Spark, NVIDIA Isaac Sim, NVIDIA Jetson Orin Nano, NVIDIA NuRec, NVIDIA Omniverse, OpenUSD, Physical AI, PyTorch, ROS 2, SAM 2, TensorRT, Unreal Engine, V-JEPA world models, VLA models, Vision-language models, autonomous driving, autonomous systems, digital twins, distillation, edge AI, fine-tuning, reality-to-digital reconstruction, robotics, sim-to-real, synthetic data, vLLM, world models">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "WAI Labs", "alternateName": "World, Autonomy & Intelligence Labs", "url": "https://wai-labs.in/", "email": "hello@wai-labs.in", "logo": "https://wai-labs.in/assets/img/mark.svg", "description": "Applied AI R&D lab for Physical AI and Generative AI: world models, autonomous systems, Gaussian-splat digital twins, NVIDIA Omniverse and Isaac Sim simulation, fine-tuning, AI agents and edge AI on NVIDIA Jetson.", "knowsAbout": ["3D Gaussian splatting (3DGS)", "ADAS", "AI agents", "AWQ / GPTQ quantisation", "Agentic RAG", "Bench2Drive", "CARLA", "COLMAP / GLOMAP", "CUDA", "Diffusion models", "Difix3D+", "End-to-end driving policies", "FLUX", "Gen AI", "Generative AI", "Hugging Face", "Hunyuan3D", "Jetson AGX Orin", "Jetson Thor", "Knowledge distillation", "LLMs & SLMs", "LoRA fine-tuning", "Mixture-of-experts", "NVIDIA Cosmos", "NVIDIA DGX Spark", "NVIDIA Isaac Sim", "NVIDIA Jetson Orin Nano", "NVIDIA NuRec", "NVIDIA Omniverse", "OpenUSD", "Physical AI", "PyTorch", "ROS 2", "SAM 2", "TensorRT", "Unreal Engine", "V-JEPA world models", "VLA models", "Vision-language models", "autonomous driving", "autonomous systems", "digital twins", "distillation", "edge AI", "fine-tuning", "reality-to-digital reconstruction", "robotics", "sim-to-real", "synthetic data", "vLLM", "world models"]}</script>
+</head>
+<body data-page="work">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="WAI Labs home">
+      <img src="/assets/img/mark.svg" alt="" width="30" height="30">
+      <span>WAI Labs</span><small class="brand-full">World, Autonomy &amp; Intelligence Labs</small>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <nav id="nav-links" class="nav-links" aria-label="Primary">
+      <a data-nav="services" href="/services/">Capabilities</a>
+      <a data-nav="work" aria-current="page" href="/work/">Work</a>
+      <a data-nav="about" href="/about/">About</a>
+      <a class="btn btn-sm" data-nav="contact" href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="runhead"><span>WAI Labs &middot; Project report [4]</span><span data-issue>Vol. 1 &middot; December 2026</span></div>
+<div class="single"><article class="proj">
+  <header class="proj-head">
+    <p class="kicker">[4] Fine-tuning · Generative retrieval · Agents</p>
+    <h1 class="proj-title">DSLM-GR: Domain-Adapted Small Language Model for Generative Retrieval and Agentic Q&amp;A</h1>
+    <div class="abstract"><p><b><i>Abstract</i>&mdash;</b>A compact language model fine-tuned on an organisation's technical documents. It finds the right passage and answers from it, privately, on-premise.</p>
+      <p class="terms"><b><i>Index Terms</i>&mdash;</b>Gen AI, LLM / SLM fine-tuning, generative retrieval, mixture-of-experts, agentic RAG, vLLM.</p></div>
+  </header>
+  <figure class="fig"><div class="bd"><div class="bd-row"><span class="bd-label">Once</span><div class="bd-flow"><div class="bd-node bd-io"><b>Domain documents</b></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-model"><b>Domain fine-tuning</b><span>semantic-ID index</span></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-model"><b>Domain SLM</b><span>MoE · quantised</span></div></div></div><div class="bd-row"><span class="bd-label">Every question</span><div class="bd-flow"><div class="bd-node bd-io"><b>Question</b></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-model"><b>Generative retrieval</b></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-io"><b>ReAct agent answer</b><span>with source</span></div></div></div></div><figcaption><b>Fig. 1.</b> System overview.</figcaption></figure>
+  <div class="proj-grid">
+    <div class="proj-text">
+      <p class="small-h">Work packages</p>
+      <ul class="packages"><li><b>Generative retrieval (DSI)</b><span>The model writes the ID of the right passage.</span></li><li><b>Mixture-of-experts upcycling</b><span>Dense SLM converted to MoE for better retrieval.</span></li><li><b>Looped-depth model</b><span>High-throughput retrieval.</span></li><li><b>AWQ 4-bit quantisation</b><span>Runs on a single GPU on-premise.</span></li><li><b>Agentic Q&amp;A</b><span>ReAct agent answers grounded in retrieved passages.</span></li><li><b>Benchmark suite</b><span>Against BM25, dense and hybrid retrieval.</span></li></ul>
+      <p class="small-h">Applications</p>
+      <ul class="chips"><li>Engineering & compliance Q&amp;A</li><li>Test-protocol lookup</li><li>Private knowledge assistants</li></ul>
+      <p class="related"><i>Related capabilities:</i> <a href="/services/#fine-tuning">Model Fine-Tuning &amp; Distillation</a>, <a href="/services/#agents">Gen AI Agents &amp; Engineering Tools</a>, <a href="/services/#edge">Edge AI Deployment</a></p>
+      <aside class="client-cta"><p class="client-cta-h">Working on something similar?</p>
+        <p>We can build this capability for your data and hardware, starting with a short feasibility sprint.</p>
+        <div class="cta-row"><a class="btn" href="/contact/">Start a project</a></div></aside>
+    </div>
+    <div class="proj-figs"></div>
+  </div>
+</article>
+<details class="citebox"><summary>Cite this report</summary><pre>@techreport{wailabs2026domainslm,
+  title       = {DSLM-GR: Domain-Adapted Small Language Model for Generative Retrieval and Agentic Q&amp;A},
+  author      = {{WAI Labs}},
+  institution = {WAI Labs},
+  year        = {2026},
+  url         = {https://wai-labs.in/work/domain-slm/}
+}</pre></details>
+<a class="next" href="/work/field-assistant/"><span class="next-l">Next report [5]</span><span class="next-t">Benchside: Multimodal VLM Agent for Speech-and-Vision Guided Inspection &rarr;</span></a>
+<p class="back"><a href="/work/">&larr; All work</a></p></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="WAI Labs home"><img src="/assets/img/mark.svg" alt="" width="28" height="28"><span>WAI Labs</span></a>
+      <p>World, Autonomy &amp; Intelligence Labs.<br>Applied AI research for machines that see, simulate and act.</p>
+      <p class="mono-s">Correspondence: <a href="mailto:hello@wai-labs.in">hello@wai-labs.in</a></p>
+    </div>
+    <nav class="footer-col" aria-label="Research"><p class="footer-h">Work</p><a href="/work/#self-driving">[1] Drive Studio</a><a href="/work/#digital-twins">[2] Real-to-Sim</a><a href="/work/#surround-view">[3] OpenRealityView</a><a href="/work/#domain-slm">[4] DSLM-GR</a><a href="/work/#field-assistant">[5] Benchside</a></nav>
+    <nav class="footer-col" aria-label="Services"><p class="footer-h">Capabilities</p><a href="/services/#autonomy">Physical AI: World Models &amp; End-to-End Autonomy</a><a href="/services/#simulation">Reality-to-Digital Reconstruction</a><a href="/services/#generative">Generative AI &amp; Diffusion Models</a><a href="/services/#fine-tuning">Model Fine-Tuning &amp; Distillation</a><a href="/services/#agents">Gen AI Agents &amp; Engineering Tools</a><a href="/services/#vision">Camera &amp; Lidar Perception</a><a href="/services/#edge">Edge AI Deployment</a></nav>
+    <nav class="footer-col" aria-label="Lab"><p class="footer-h">Lab</p><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  </div>
+  <div class="wrap footer-bottom"><span>&copy; 2026 WAI Labs</span><span>wai-labs.in</span></div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

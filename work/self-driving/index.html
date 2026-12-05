@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V-JEPA World-Model Driving: Camera-Only End-to-End Autonomy on Jetson | WAI Labs</title>
+  <meta name="description" content="A driving model that perceives the road from cameras alone, with no lidar or radar. Developed and validated in simulation, it runs on a compact on-board computer.">
+  <link rel="canonical" href="https://wai-labs.in/work/self-driving/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WAI Labs">
+  <meta property="og:title" content="V-JEPA World-Model Driving: Camera-Only End-to-End Autonomy on Jetson | WAI Labs">
+  <meta property="og:description" content="A driving model that perceives the road from cameras alone, with no lidar or radar. Developed and validated in simulation, it runs on a compact on-board computer.">
+  <meta property="og:url" content="https://wai-labs.in/work/self-driving/">
+  <meta property="og:image" content="https://wai-labs.in/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/cmunrm.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="keywords" content="3D Gaussian splatting (3DGS), ADAS, AI agents, AWQ / GPTQ quantisation, Agentic RAG, Bench2Drive, CARLA, COLMAP / GLOMAP, CUDA, Diffusion models, Difix3D+, End-to-end driving policies, FLUX, Gen AI, Generative AI, Hugging Face, Hunyuan3D, Jetson AGX Orin, Jetson Thor, Knowledge distillation, LLMs &amp; SLMs, LoRA fine-tuning, Mixture-of-experts, NVIDIA Cosmos, NVIDIA DGX Spark, NVIDIA Isaac Sim, NVIDIA Jetson Orin Nano, NVIDIA NuRec, NVIDIA Omniverse, OpenUSD, Physical AI, PyTorch, ROS 2, SAM 2, TensorRT, Unreal Engine, V-JEPA world models, VLA models, Vision-language models, autonomous driving, autonomous systems, digital twins, distillation, edge AI, fine-tuning, reality-to-digital reconstruction, robotics, sim-to-real, synthetic data, vLLM, world models">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "WAI Labs", "alternateName": "World, Autonomy & Intelligence Labs", "url": "https://wai-labs.in/", "email": "hello@wai-labs.in", "logo": "https://wai-labs.in/assets/img/mark.svg", "description": "Applied AI R&D lab for Physical AI and Generative AI: world models, autonomous systems, Gaussian-splat digital twins, NVIDIA Omniverse and Isaac Sim simulation, fine-tuning, AI agents and edge AI on NVIDIA Jetson.", "knowsAbout": ["3D Gaussian splatting (3DGS)", "ADAS", "AI agents", "AWQ / GPTQ quantisation", "Agentic RAG", "Bench2Drive", "CARLA", "COLMAP / GLOMAP", "CUDA", "Diffusion models", "Difix3D+", "End-to-end driving policies", "FLUX", "Gen AI", "Generative AI", "Hugging Face", "Hunyuan3D", "Jetson AGX Orin", "Jetson Thor", "Knowledge distillation", "LLMs & SLMs", "LoRA fine-tuning", "Mixture-of-experts", "NVIDIA Cosmos", "NVIDIA DGX Spark", "NVIDIA Isaac Sim", "NVIDIA Jetson Orin Nano", "NVIDIA NuRec", "NVIDIA Omniverse", "OpenUSD", "Physical AI", "PyTorch", "ROS 2", "SAM 2", "TensorRT", "Unreal Engine", "V-JEPA world models", "VLA models", "Vision-language models", "autonomous driving", "autonomous systems", "digital twins", "distillation", "edge AI", "fine-tuning", "reality-to-digital reconstruction", "robotics", "sim-to-real", "synthetic data", "vLLM", "world models"]}</script>
+</head>
+<body data-page="work">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="WAI Labs home">
+      <img src="/assets/img/mark.svg" alt="" width="30" height="30">
+      <span>WAI Labs</span><small class="brand-full">World, Autonomy &amp; Intelligence Labs</small>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    <nav id="nav-links" class="nav-links" aria-label="Primary">
+      <a data-nav="services" href="/services/">Capabilities</a>
+      <a data-nav="work" aria-current="page" href="/work/">Work</a>
+      <a data-nav="about" href="/about/">About</a>
+      <a class="btn btn-sm" data-nav="contact" href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="runhead"><span>WAI Labs &middot; Project report [1]</span><span data-issue>Vol. 1 &middot; December 2026</span></div>
+<div class="single"><article class="proj">
+  <header class="proj-head">
+    <p class="kicker">[1] World models · End-to-end driving · Edge AI</p>
+    <h1 class="proj-title">V-JEPA World-Model Driving: Camera-Only End-to-End Autonomy on Jetson</h1>
+    <div class="abstract"><p><b><i>Abstract</i>&mdash;</b>A driving model that perceives the road from cameras alone, with no lidar or radar. Developed and validated in simulation, it runs on a compact on-board computer.</p>
+      <p class="terms"><b><i>Index Terms</i>&mdash;</b>Physical AI, V-JEPA, world models, end-to-end driving, camera perception, NVIDIA Jetson, TensorRT.</p></div>
+  </header>
+  <figure class="fig"><div class="bd"><div class="bd-row"><div class="bd-flow"><div class="bd-node bd-io"><b>Multi-camera input</b><span>+ route command</span></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-model"><b>V-JEPA 2.1 encoder</b><span>video world model</span></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-model"><b>Driving policy</b><span>steering · speed</span></div><i class="bd-arrow" aria-hidden="true"></i><div class="bd-node bd-io"><b>Jetson Orin Nano Super</b><span>TensorRT</span></div></div></div><div class="bd-loop"><span aria-hidden="true">&#8635;</span> Closed-loop evaluation in CARLA picks the deployment checkpoint</div></div><figcaption><b>Fig. 1.</b> System overview.</figcaption></figure>
+  <div class="proj-grid">
+    <div class="proj-text">
+      <p class="small-h">Work packages</p>
+      <ul class="packages"><li><b>V-JEPA 2.1 driving policy</b><span>Camera-only: no lidar, radar or HD map.</span></li><li><b>Staged training pipeline</b><span>Expert data labelling and audit, staged training, dashboard.</span></li><li><b>Closed-loop evaluation</b><span>Candidates drive in traffic; the best checkpoint is picked automatically.</span></li><li><b>Bench2Drive benchmarking</b><span>Standard closed-loop driving routes.</span></li><li><b>Edge deployment</b><span>TensorRT export to Jetson Orin Nano Super.</span></li><li><b>Gaussian-splat road scenes</b><span>Drives real roads reconstructed by our Real-to-Sim pipeline.</span></li></ul>
+      <p class="small-h">Applications</p>
+      <ul class="chips"><li>ADAS prototyping</li><li>Low-cost autonomy</li><li>Simulation-based validation</li></ul>
+      <p class="related"><i>Related capabilities:</i> <a href="/services/#autonomy">Physical AI: World Models &amp; End-to-End Autonomy</a>, <a href="/services/#simulation">Reality-to-Digital Reconstruction</a>, <a href="/services/#edge">Edge AI Deployment</a></p>
+      <aside class="client-cta"><p class="client-cta-h">Working on something similar?</p>
+        <p>We can build this capability for your data and hardware, starting with a short feasibility sprint.</p>
+        <div class="cta-row"><a class="btn" href="/contact/">Start a project</a></div></aside>
+    </div>
+    <div class="proj-figs"><figure class="fig"><div class="fig-media"><video class="autoplay" muted loop playsinline preload="none" poster="/assets/media/drive-studio.jpg" aria-label="The driving model following a route through city traffic in simulation"><source src="/assets/media/drive-studio.mp4" type="video/mp4"></video></div><figcaption><b>Fig. 2.</b> Closed-loop drive through city traffic in simulation. The blue line is the model's planned path.</figcaption></figure></div>
+  </div>
+</article>
+<details class="citebox"><summary>Cite this report</summary><pre>@techreport{wailabs2026selfdriving,
+  title       = {V-JEPA World-Model Driving: Camera-Only End-to-End Autonomy on Jetson},
+  author      = {{WAI Labs}},
+  institution = {WAI Labs},
+  year        = {2026},
+  url         = {https://wai-labs.in/work/self-driving/}
+}</pre></details>
+<a class="next" href="/work/digital-twins/"><span class="next-l">Next report [2]</span><span class="next-t">Gaussian Splatting Real-to-Sim: Simulation-Ready Digital Twins for Robotics and Autonomous Driving &rarr;</span></a>
+<p class="back"><a href="/work/">&larr; All work</a></p></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="WAI Labs home"><img src="/assets/img/mark.svg" alt="" width="28" height="28"><span>WAI Labs</span></a>
+      <p>World, Autonomy &amp; Intelligence Labs.<br>Applied AI research for machines that see, simulate and act.</p>
+      <p class="mono-s">Correspondence: <a href="mailto:hello@wai-labs.in">hello@wai-labs.in</a></p>
+    </div>
+    <nav class="footer-col" aria-label="Research"><p class="footer-h">Work</p><a href="/work/#self-driving">[1] Drive Studio</a><a href="/work/#digital-twins">[2] Real-to-Sim</a><a href="/work/#surround-view">[3] OpenRealityView</a><a href="/work/#domain-slm">[4] DSLM-GR</a><a href="/work/#field-assistant">[5] Benchside</a></nav>
+    <nav class="footer-col" aria-label="Services"><p class="footer-h">Capabilities</p><a href="/services/#autonomy">Physical AI: World Models &amp; End-to-End Autonomy</a><a href="/services/#simulation">Reality-to-Digital Reconstruction</a><a href="/services/#generative">Generative AI &amp; Diffusion Models</a><a href="/services/#fine-tuning">Model Fine-Tuning &amp; Distillation</a><a href="/services/#agents">Gen AI Agents &amp; Engineering Tools</a><a href="/services/#vision">Camera &amp; Lidar Perception</a><a href="/services/#edge">Edge AI Deployment</a></nav>
+    <nav class="footer-col" aria-label="Lab"><p class="footer-h">Lab</p><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  </div>
+  <div class="wrap footer-bottom"><span>&copy; 2026 WAI Labs</span><span>wai-labs.in</span></div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
